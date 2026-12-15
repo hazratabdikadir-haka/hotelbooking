@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savanna Crest Hotel — Room Reservation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-wrapper">
+    <header class="page-header">
+      <p class="eyebrow">Savanna Crest Hotel</p>
+      <h1>Reserve Your Stay</h1>
+      <p class="subtitle">Select your dates, room category, and preferences to see an instant stay estimate.</p>
+    </header>
+
+    <div class="booking-grid">
+      <form id="reservationForm" action="reserve.php" method="POST" novalidate class="card form-card">
+        <div id="formAlert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+        <fieldset class="form-section">
+          <legend>Guest Details</legend>
+
+          <div class="field-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="full_name" placeholder="e.g., Amina Hassan" required />
+            <small class="error-text" id="fullNameError"></small>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="amina@example.com" required />
+              <small class="error-text" id="emailError"></small>
+            </div>
+
+            <div class="field-group">
+              <label for="guests">Guests</label>
+              <input type="number" id="guests" name="guests" min="1" max="6" value="2" required />
+              <small class="error-text" id="guestsError"></small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Dates &amp; Room Selection</legend>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="checkIn">Check-In Date</label>
+              <input type="date" id="checkIn" name="check_in" required />
+              <small class="error-text" id="checkInError"></small>
+            </div>
+
+            <div class="field-group">
+              <label for="checkOut">Check-Out Date</label>
+              <input type="date" id="checkOut" name="check_out" required />
+              <small class="error-text" id="checkOutError"></small>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="roomType">Room Category</label>
+            <select id="roomType" name="room_type" required>
+              <option value="" data-rate="0">-- Choose a room --</option>
+              <option value="Standard Queen" data-rate="95">Standard Queen ($95 / night)</option>
+              <option value="Deluxe King" data-rate="140">Deluxe King ($140 / night)</option>
+              <option value="Garden Suite" data-rate="210">Garden Suite ($210 / night)</option>
+            </select>
+            <small class="error-text" id="roomTypeError"></small>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Meal Plan</legend>
+          <div class="choice-group">
+            <label class="choice-item">
+              <input type="radio" name="meal_plan" value="Room Only" data-daily="0" checked />
+              <span>Room Only ($0/night)</span>
+            </label>
+            <label class="choice-item">
+              <input type="radio" name="meal_plan" value="Bed & Breakfast" data-daily="18" />
+              <span>Bed &amp; Breakfast (+$18/night)</span>
+            </label>
+            <label class="choice-item">
+              <input type="radio" name="meal_plan" value="Half Board" data-daily="42" />
+              <span>Half Board (+$42/night)</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Optional Extras</legend>
+          <div class="choice-group">
+            <label class="choice-item">
+              <input type="checkbox" name="extras[]" value="Airport Shuttle" data-flat="35" />
+              <span>Airport Shuttle ($35 one-time)</span>
+            </label>
+            <label class="choice-item">
+              <input type="checkbox" name="extras[]" value="Late Checkout" data-flat="25" />
+              <span>Late Checkout until 4 PM ($25 one-time)</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="submit-btn">Confirm Reservation</button>
+      </form>
+
+      <aside class="card summary-card" aria-label="Live cost estimator">
+        <h2>Stay Cost Estimator</h2>
+        <p class="summary-sub">Updates automatically as you adjust dates, room, or extras.</p>
+
+        <dl class="breakdown-list">
+          <div>
+            <dt>Room &amp; Meal Rate</dt>
+            <dd id="summaryRate">$0.00 / night</dd>
+          </div>
+          <div>
+            <dt>Length of Stay</dt>
+            <dd id="summaryNights">0 nights</dd>
+          </div>
+          <div>
+            <dt>Accommodation Subtotal</dt>
+            <dd id="summaryRoomTotal">$0.00</dd>
+          </div>
+          <div>
+            <dt>Optional Extras</dt>
+            <dd id="summaryExtras">$0.00</dd>
+          </div>
+          <div>
+            <dt>Estimated Taxes (16%)</dt>
+            <dd id="summaryTax">$0.00</dd>
+          </div>
+          <div class="total-row">
+            <dt>Estimated Total</dt>
+            <dd id="summaryGrandTotal">$0.00</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

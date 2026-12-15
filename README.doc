@@ -1,0 +1,29 @@
+SAVANNA CREST HOTEL — ROOM RESERVATION WEB APPLICATION
+
+Student Name: Abdiaziz Abdikadir Sheikh
+Registration Number: ABMI/02599/2023
+Live Website URL: [https://your-live-site-url]
+GitHub Repository: https://github.com/hazratabdikadir-haka/hotelbooking
+
+1. Application Overview & Purpose
+The Savanna Crest Hotel Room Reservation Web Application is a full-stack web data collection system that enables guests to select stay dates, room categories, meal plans, and optional extras while viewing a real-time stay cost estimate before submitting a reservation. Its purpose is to demonstrate clean front-end form design, responsive styling, client-side JavaScript validation and interactivity, server-side PHP validation, and secure MySQL persistence using prepared statements.
+
+2. Key Features
+- HTML5 Data Collection Form: Structured with semantic fieldsets and explicit labels across multiple control types (text, email, number, date, dropdown select, radio buttons, and checkboxes).
+- Responsive CSS Interface: Two-column card layout with cohesive color styling, clear typography, accessible focus states, and a sticky Stay Cost Estimator summary panel.
+- JavaScript Interactivity & Validation: Real-time cost calculation (room rate, meal plan, nights, optional extras, and 16% tax) alongside immediate inline validation for guest details, guest count limits, and check-in/check-out date ordering.
+- PHP & MySQL Backend Processing: Server-side input validation, allowlisted pricing calculations, XSS output escaping, and parameterized mysqli prepared statements to store bookings in the reservations table.
+
+3. Project Files
+- index.html: Main reservation form and live Stay Cost Estimator interface.
+- styles.css: Visual styling, responsive grid layout, typography, and alert/status styles.
+- script.js: Client-side validation rules, date controls, and dynamic cost estimator.
+- config.php: MySQL connection setup using environment variables with local development fallbacks.
+- reserve.php: Server-side validation, authoritative total calculation, prepared-statement database insertion, and booking confirmation/error view.
+- schema.sql: SQL script to create the hotel_booking_db database and reservations table.
+- README.doc: Application overview, technical summary, setup instructions, and live deployment link.
+
+4. Setup & Deployment Notes
+1. Create the MySQL database and reservations table by importing schema.sql via phpMyAdmin.
+2. Configure database credentials on the hosting environment using environment variables (DB_HOST, DB_NAME, DB_USER, DB_PASS) or server-side configuration without committing live passwords or personal user records to GitHub.
+3. Upload the application files to the web hosting root directory, open the live URL, and verify end-to-end booking submission using fictional test data.
